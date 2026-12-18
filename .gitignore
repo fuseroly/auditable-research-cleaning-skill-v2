@@ -1,0 +1,53 @@
+# Python bytecode and tool caches
+__pycache__/
+*.py[cod]
+*$py.class
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+.coverage.*
+htmlcov/
+
+# Local virtual environments
+.venv/
+venv/
+env/
+
+# Python packaging / build / notebook / site artifacts
+build/
+dist/
+*.egg-info/
+.eggs/
+.ipynb_checkpoints/
+node_modules/
+site/
+
+# Generated cleaning runs (never commit runtime data or logs)
+/app/output/
+/app/work/
+/out/
+/output/
+/outputs/
+/work/
+/reference/
+*.tmp
+*.bak
+*.orig
+*.swp
+*.swo
+*~
+
+# Local secrets / editor / OS metadata
+.env
+.env.*
+!.env.example
+.playground/
+.ipython/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini

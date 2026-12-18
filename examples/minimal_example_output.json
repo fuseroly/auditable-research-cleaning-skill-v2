@@ -1,0 +1,162 @@
+{
+  "_notice": "ILLUSTRATIVE EXAMPLE OUTPUT ONLY — generated from examples/minimal_case.json synthetic data. This is not an official organizer case, an official score, or a prepared answer for hidden cases.",
+  "case_id": "EXAMPLE-NOT-OFFICIAL-001",
+  "status": "complete",
+  "row_flow": {
+    "input_rows": 7,
+    "removed_qc_invalid_rows": 0,
+    "removed_duplicate_rows": 1,
+    "held_conflict_rows": 0,
+    "retained_rows": 6,
+    "conservation_check": true,
+    "by_group": {
+      "dirty": {
+        "input_rows": 7,
+        "removed_qc_invalid_rows": 0,
+        "removed_duplicate_rows": 1,
+        "held_conflict_rows": 0,
+        "retained_rows": 6
+      }
+    }
+  },
+  "cleaned_rows": [
+    {
+      "sample_id": "S-01",
+      "batch": "B1",
+      "metric": "Lead",
+      "value": 500,
+      "unit": "µg/L"
+    },
+    {
+      "sample_id": "S-02",
+      "batch": "B1",
+      "metric": "Lead",
+      "value": null,
+      "unit": "µg/L"
+    },
+    {
+      "sample_id": "S-03",
+      "batch": "B1",
+      "metric": "Lead",
+      "value": null,
+      "unit": "µg/L"
+    },
+    {
+      "sample_id": "S-04",
+      "batch": "B1",
+      "metric": "Lead",
+      "value": 0,
+      "unit": "µg/L"
+    },
+    {
+      "sample_id": "S-05",
+      "batch": "B1",
+      "metric": "Lead",
+      "value": null,
+      "unit": "µg/L"
+    },
+    {
+      "sample_id": "S-06",
+      "batch": "B1",
+      "metric": "Lead",
+      "value": 1200,
+      "unit": "µg/L"
+    }
+  ],
+  "duplicate_groups": [
+    {
+      "group_id": "DIRTY-D0001",
+      "group_kind": "exact_normalized_duplicate",
+      "key_columns": [
+        "sample_id",
+        "batch",
+        "metric"
+      ],
+      "key_display": {
+        "sample_id": "S-01",
+        "batch": "B1",
+        "metric": "Lead"
+      },
+      "key_match_basis": "exact_normalized_tokens",
+      "members": [
+        "dirty:1",
+        "dirty:2"
+      ],
+      "kept": "dirty:1",
+      "dropped": [
+        "dirty:2"
+      ],
+      "conflict": false,
+      "conflict_fields": [],
+      "conflict_policy": null,
+      "keep_policy": "first",
+      "review_required": false,
+      "reason": "identical cleaned observations; duplicate storage record removed by explicit policy"
+    }
+  ],
+  "unit_conversions": [
+    {
+      "record_id": "dirty:1",
+      "raw_numeric": "0.5",
+      "source_unit": "mg/L",
+      "result": "500",
+      "target_unit": "µg/L",
+      "factor": "1000",
+      "offset": "0"
+    },
+    {
+      "record_id": "dirty:5",
+      "raw_numeric": "0",
+      "source_unit": "mg/L",
+      "result": "0",
+      "target_unit": "µg/L",
+      "factor": "1000",
+      "offset": "0"
+    }
+  ],
+  "missing_summary": {
+    "raw_missing_total": 2,
+    "by_reason": {
+      "left_censored": 1,
+      "sentinel_missing": 1
+    }
+  },
+  "outliers": {
+    "method": "only declared per-field/per-metric QC bounds; no population-statistics cutoff changes values",
+    "events": [
+      {
+        "group": "dirty",
+        "table": "dirty",
+        "record_id": "dirty:7",
+        "source_row": 7,
+        "column": "value",
+        "field": "value[Lead]",
+        "metric": "Lead",
+        "raw": "1.2E+3",
+        "result": "1200",
+        "value_before_action": "1200",
+        "reason": "value high of declared QC bound",
+        "side": "high",
+        "bound": "1000",
+        "min": "0",
+        "max": "1000",
+        "unit": "µg/L",
+        "declared_action": "flag",
+        "effect": "flag",
+        "value": "1200",
+        "rule_source": "$.data_dictionary.metrics.Lead"
+      }
+    ],
+    "count": 1
+  },
+  "uncertainty": [
+    "invalid_source_value: Unparseable source token was not guessed; it is retained raw in the ledger and the cleaned cell is null or explicitly retained as flagged raw."
+  ],
+  "validation": {
+    "overall": "pass",
+    "passed": 25,
+    "failed": 0,
+    "warnings": 0,
+    "total": 25
+  }
+}

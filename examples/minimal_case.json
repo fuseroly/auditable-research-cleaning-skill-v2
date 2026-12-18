@@ -1,0 +1,38 @@
+{
+  "case_id": "EXAMPLE-NOT-OFFICIAL-001",
+  "notice": "ILLUSTRATIVE SYNTHETIC INPUT ONLY — not an organizer case, not hidden data, not an official answer.",
+  "title": "Minimal long-format transcription with injected storage, missing, duplicate and QC faults",
+  "cleaning_workorder": "Apply the dictionary and metric rules; preserve the raw snapshot; never impute; flag outliers; keep the first equivalent duplicate.",
+  "data_dictionary": {
+    "fields": [
+      {"name": "sample_id", "type": "string", "role": "identifier", "aliases": ["Sample ID"]},
+      {"name": "batch", "type": "string", "role": "identifier"},
+      {"name": "metric", "type": "string", "role": "metric"},
+      {"name": "value", "type": "number", "role": "value"},
+      {"name": "unit", "type": "string", "role": "unit"}
+    ],
+    "metrics": {
+      "Lead": {"type": "number", "target_unit": "µg/L", "min": 0, "max": 1000, "outlier_action": "flag"}
+    },
+    "primary_key": ["sample_id", "batch", "metric"]
+  },
+  "rules": {"keep_policy": "first", "conflict_policy": "provisional_best_flagged"},
+  "materials": {
+    "tables": [
+      {
+        "filename": "dirty.csv",
+        "content": "Sample ID;batch;metric;value;unit\n S-01 ;B1;Lead;0.50;mg/L\ns-01;b1;lead;500;Âµg/L\nS-02;B1;Lead;<0.05;mg/L\nS-03;B1;Lead;-999;mg/L\nS-04;B1;Lead;0;mg/L\nS-05;B1;Lead;abc;mg/L\nS-06;B1;Lead;1.2E+3;Âµg/L\n"
+      }
+    ]
+  },
+  "output_contract": {
+    "cleaned_tables": {"type": "array"},
+    "quality_report": {"type": "string"},
+    "rules": {"type": "string"},
+    "code_paths": {"type": "array"},
+    "evidence_paths": {"type": "array"},
+    "status": {"type": "string"},
+    "uncertainty": {"type": "array"},
+    "row_flow": {"type": "object"}
+  }
+}

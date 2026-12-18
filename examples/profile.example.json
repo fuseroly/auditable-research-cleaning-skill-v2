@@ -1,0 +1,22 @@
+{
+  "_notice": "Example override file only. Remove this comment before use. Do not copy example ranges into an official case.",
+  "primary_key": ["sample_id", "batch", "metric"],
+  "keep_policy": "most_complete",
+  "conflict_policy": "provisional_best_flagged",
+  "fields": {
+    "sample_id": {"type": "string", "role": "primary_key", "aliases": ["sid", "Sample ID"]},
+    "batch": {"type": "string", "role": "primary_key"},
+    "metric": {"type": "string", "role": "metric"},
+    "value": {"type": "number", "role": "value"},
+    "unit": {"type": "string", "role": "unit"}
+  },
+  "metrics": {
+    "Lead": {
+      "type": "number",
+      "target_unit": "µg/L",
+      "min": 0,
+      "max": 1000,
+      "outlier_action": "flag"
+    }
+  }
+}

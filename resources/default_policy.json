@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "policy_version": "auditable-cleaning-1.0.0",
+  "principles": {
+    "impute": false,
+    "infer_population_statistics": false,
+    "overwrite_inputs": false,
+    "distribution_rules_may_change_values": false,
+    "unknown_unit_action": "do_not_convert_and_flag",
+    "row_drop_requires_explicit_rule": true
+  },
+  "missing_tokens": [
+    "",
+    "na",
+    "n/a",
+    "n.a.",
+    "nan",
+    "null",
+    "none",
+    "nil",
+    "missing",
+    "missing value",
+    "not available",
+    "not reported",
+    "nr",
+    "n.r.",
+    "--",
+    "---",
+    "—",
+    "–",
+    "-",
+    "...",
+    "缺失",
+    "空缺",
+    "未报告",
+    "未提供",
+    "无数据"
+  ],
+  "not_measured_tokens": [
+    "未检测",
+    "未测",
+    "未测量",
+    "未测试",
+    "not measured",
+    "not tested",
+    "not determined",
+    "nm"
+  ],
+  "below_detection_tokens": [
+    "nd",
+    "n.d.",
+    "bdl",
+    "bld",
+    "lod",
+    "loq",
+    "<lod",
+    "<loq",
+    "<dl",
+    "<bd",
+    "below lod",
+    "below detection",
+    "below detection limit",
+    "below limit of detection",
+    "non-detect",
+    "non detect",
+    "not detected",
+    "未检出",
+    "低于检出限",
+    "低于检测限",
+    "小于检出限"
+  ],
+  "above_limit_tokens": [
+    "above lod",
+    "above detection limit"
+  ],
+  "default_sentinels": [
+    "-999",
+    "-9999",
+    "-99999"
+  ],
+  "true_zero_tokens": ["0", "0.0", "+0", "-0"],
+  "default_outlier_action": "flag",
+  "default_conflict_action": "provisional_best_flagged",
+  "default_tie_breaker": "most_complete_then_earliest",
+  "default_keep_policy": "most_complete_earliest",
+  "supported_outlier_actions": [
+    "flag",
+    "retain",
+    "null",
+    "exclude_value",
+    "drop_row",
+    "exclude_row",
+    "cap",
+    "winsorize",
+    "clamp",
+    "clip"
+  ],
+  "supported_conflict_actions": [
+    "provisional_best_flagged",
+    "quarantine",
+    "keep_first",
+    "keep_last",
+    "prefer_source"
+  ],
+  "decimal_precision": 40,
+  "notes": [
+    "A numeric value is not changed unless an explicit rule authorizes a unit conversion, deterministic representation normalization, or a declared QC action.",
+    "Missing, not-measured, left-censored, right-censored, invalid, and true-zero values are separate states.",
+    "Distribution diagnostics are optional context only; this policy never turns them into deletions or imputations."
+  ]
+}
